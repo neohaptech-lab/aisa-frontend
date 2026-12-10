@@ -4,6 +4,7 @@ import { ProtectedRoute } from './components/ProtectedRoute';
 import { PlaceholderPage } from './pages/PlaceholderPage';
 import { LoginPage } from './pages/auth/LoginPage';
 import { DashboardPage } from './pages/dashboard/DashboardPage';
+import { PartiesPage } from './pages/parties/PartiesPage';
 
 function App() {
   return (
@@ -19,10 +20,7 @@ function App() {
             path="/purchases"
             element={<PlaceholderPage title="Purchases" />}
           />
-          <Route
-            path="/parties"
-            element={<PlaceholderPage title="Parties" />}
-          />
+          <Route path="/parties" element={<PartiesPage />} />
           <Route path="/items" element={<PlaceholderPage title="Items" />} />
           <Route path="/stock" element={<PlaceholderPage title="Stock" />} />
           <Route
