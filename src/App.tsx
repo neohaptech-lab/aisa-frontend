@@ -6,6 +6,7 @@ import { LoginPage } from './pages/auth/LoginPage';
 import { DashboardPage } from './pages/dashboard/DashboardPage';
 import { ItemsPage } from './pages/items/ItemsPage';
 import { PartiesPage } from './pages/parties/PartiesPage';
+import { StockPage } from './pages/stock/StockPage';
 
 function App() {
   return (
@@ -23,7 +24,7 @@ function App() {
           />
           <Route path="/parties" element={<PartiesPage />} />
           <Route path="/items" element={<ItemsPage />} />
-          <Route path="/stock" element={<PlaceholderPage title="Stock" />} />
+          <Route path="/stock" element={<StockPage />} />
           <Route
             path="/cash-and-bank"
             element={<PlaceholderPage title="Cash and bank" />}
