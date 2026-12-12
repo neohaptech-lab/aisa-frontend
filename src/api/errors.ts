@@ -1,11 +1,54 @@
 import axios from 'axios';
 import type { ApiErrorResponse, CleanApiError } from './types';
 
-function isStringRecord(value: unknown): value is Record<string, string> {
+function extractFieldErrorLists(value: unknown): Record<string, string[]> {
   if (typeof value !== 'object' || value === null || Array.isArray(value)) {
-    return false;
+    return {};
   }
-  return Object.values(value).every((v) => typeof v === 'string');
+
+  const result: Record<string, string[]> = {};
+  for (const [key, entry] of Object.entries(value)) {
+    if (typeof entry === 'string') {
+      if (entry) {
+        result[key] = [entry];
+      }
+    } else if (Array.isArray(entry)) {
+      const messages = entry.filter(
+        (item): item is string => typeof item === 'string' && item.length > 0,
+      );
+      if (messages.length > 0) {
+        result[key] = messages;
+      }
+    }
+  }
+  return result;
+}
+
+function flattenFieldErrorLists(
+  fieldLists: Record<string, string[]>,
+): Record<string, string> {
+  const result: Record<string, string> = {};
+  for (const [key, messages] of Object.entries(fieldLists)) {
+    result[key] = messages.join(' ');
+  }
+  return result;
+}
+
+/**
+ * Extracts raw per-field error message arrays from an Axios API error,
+ * supporting both single-string and string-array values in `error.fields`.
+ */
+export function parseApiFieldErrors(error: unknown): Record<string, string[]> {
+  if (!axios.isAxiosError(error) || !error.response) {
+    return {};
+  }
+
+  const payload = error.response.data as Partial<ApiErrorResponse> | undefined;
+  if (!payload || typeof payload.error !== 'object' || payload.error === null) {
+    return {};
+  }
+
+  return extractFieldErrorLists(payload.error.fields);
 }
 
 /**
@@ -37,7 +80,7 @@ export function parseApiError(error: unknown): CleanApiError {
           typeof message === 'string' && message
             ? message
             : 'An unexpected error occurred.',
-        fields: isStringRecord(fields) ? fields : {},
+        fields: flattenFieldErrorLists(extractFieldErrorLists(fields)),
       };
     }
 

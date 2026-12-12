@@ -1,20 +1,30 @@
-import { useEffect, useState } from 'react';
-import { ReloadOutlined } from '@ant-design/icons';
+import { useEffect, useMemo, useState } from 'react';
+import { EditOutlined, PlusOutlined, ReloadOutlined } from '@ant-design/icons';
 import {
   Alert,
   Button,
   Card,
   Input,
+  Popconfirm,
   Skeleton,
   Space,
   Table,
   Tag,
   Typography,
+  message,
+  notification,
   theme,
 } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
-import { parseApiError, useParties, type Party } from '../../api';
+import { parseApiError } from '../../api/errors';
+import {
+  useActivateParty,
+  useDeactivateParty,
+  useParties,
+  type Party,
+} from '../../api/parties';
 import { formatMoney } from '../../utils/format';
+import { PartyFormDrawer } from './PartyFormDrawer';
 
 function getPartyTypeLabels(party: Party): string[] {
   const labels: string[] = [];
@@ -30,7 +40,7 @@ function getPartyTypeLabels(party: Party): string[] {
   return labels;
 }
 
-const columns: ColumnsType<Party> = [
+const baseColumns: ColumnsType<Party> = [
   {
     title: 'Code',
     dataIndex: 'code',
@@ -118,10 +128,21 @@ const columns: ColumnsType<Party> = [
 
 export function PartiesPage() {
   const { token } = theme.useToken();
+  const [messageApi, messageContextHolder] = message.useMessage();
+  const [notificationApi, notificationContextHolder] =
+    notification.useNotification();
+
   const [searchInput, setSearchInput] = useState('');
   const [debouncedSearch, setDebouncedSearch] = useState('');
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(25);
+
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [editingPartyId, setEditingPartyId] = useState<number | null>(null);
+  const [togglingPartyId, setTogglingPartyId] = useState<number | null>(null);
+
+  const deactivateMutation = useDeactivateParty();
+  const activateMutation = useActivateParty();
 
   useEffect(() => {
     if (searchInput === debouncedSearch) {
@@ -149,8 +170,135 @@ export function PartiesPage() {
     setPage(1);
   };
 
+  const handleOpenCreate = () => {
+    setEditingPartyId(null);
+    setDrawerOpen(true);
+  };
+
+  const handleOpenEdit = (partyId: number) => {
+    setEditingPartyId(partyId);
+    setDrawerOpen(true);
+  };
+
+  const handleCloseDrawer = () => {
+    setDrawerOpen(false);
+    setEditingPartyId(null);
+  };
+
+  const handleSaved = (savedParty: Party) => {
+    messageApi.success('Party saved');
+    if (savedParty.warnings && savedParty.warnings.length > 0) {
+      notificationApi.warning({
+        title: 'Party saved with warnings',
+        description: (
+          <ul style={{ margin: 0, paddingLeft: 16 }}>
+            {savedParty.warnings.map((warning, index) => (
+              <li key={`${warning.code}-${index}`}>{warning.message}</li>
+            ))}
+          </ul>
+        ),
+      });
+    }
+  };
+
+  const handleDeactivate = async (partyId: number) => {
+    setTogglingPartyId(partyId);
+    try {
+      await deactivateMutation.mutateAsync(partyId);
+      await refetch();
+      messageApi.success('Party deactivated');
+    } catch (err) {
+      messageApi.error(parseApiError(err).message);
+    } finally {
+      setTogglingPartyId(null);
+    }
+  };
+
+  const handleActivate = async (partyId: number) => {
+    setTogglingPartyId(partyId);
+    try {
+      await activateMutation.mutateAsync(partyId);
+      await refetch();
+      messageApi.success('Party activated');
+    } catch (err) {
+      messageApi.error(parseApiError(err).message);
+    } finally {
+      setTogglingPartyId(null);
+    }
+  };
+
+  const columns: ColumnsType<Party> = useMemo(
+    () => [
+      ...baseColumns,
+      {
+        title: 'Actions',
+        key: 'actions',
+        width: 170,
+        render: (_, record) => {
+          const isToggling = togglingPartyId === record.id;
+          return (
+            <Space size={4}>
+              <Button
+                type="link"
+                size="small"
+                icon={<EditOutlined />}
+                onClick={() => handleOpenEdit(record.id)}
+              >
+                Edit
+              </Button>
+              {record.is_active ? (
+                !record.is_walk_in && (
+                  <Popconfirm
+                    title="Deactivate this party? Its history stays, but it can no longer be used in new entries."
+                    okText="Deactivate"
+                    cancelText="Cancel"
+                    okButtonProps={{
+                      danger: true,
+                      loading: deactivateMutation.isPending && isToggling,
+                    }}
+                    onConfirm={() => {
+                      void handleDeactivate(record.id);
+                    }}
+                  >
+                    <Button
+                      type="link"
+                      size="small"
+                      danger
+                      loading={deactivateMutation.isPending && isToggling}
+                    >
+                      Deactivate
+                    </Button>
+                  </Popconfirm>
+                )
+              ) : (
+                <Button
+                  type="link"
+                  size="small"
+                  loading={activateMutation.isPending && isToggling}
+                  onClick={() => {
+                    void handleActivate(record.id);
+                  }}
+                >
+                  Activate
+                </Button>
+              )}
+            </Space>
+          );
+        },
+      },
+    ],
+    [
+      togglingPartyId,
+      deactivateMutation.isPending,
+      activateMutation.isPending,
+    ],
+  );
+
   return (
     <div>
+      {messageContextHolder}
+      {notificationContextHolder}
+
       <Typography.Title
         level={2}
         style={{ fontSize: 20, fontWeight: 600, marginTop: 0, marginBottom: 24 }}
@@ -158,7 +306,16 @@ export function PartiesPage() {
         Parties
       </Typography.Title>
 
-      <div style={{ marginBottom: 16 }}>
+      <div
+        style={{
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          flexWrap: 'wrap',
+          gap: 12,
+          marginBottom: 16,
+        }}
+      >
         <Input.Search
           value={searchInput}
           onChange={(e) => setSearchInput(e.target.value)}
@@ -167,6 +324,14 @@ export function PartiesPage() {
           allowClear
           style={{ width: '100%', maxWidth: 360 }}
         />
+
+        <Button
+          type="primary"
+          icon={<PlusOutlined />}
+          onClick={handleOpenCreate}
+        >
+          New party
+        </Button>
       </div>
 
       {isPending ? (
@@ -224,6 +389,13 @@ export function PartiesPage() {
           />
         </Card>
       )}
+
+      <PartyFormDrawer
+        open={drawerOpen}
+        partyId={editingPartyId}
+        onClose={handleCloseDrawer}
+        onSaved={handleSaved}
+      />
     </div>
   );
 }

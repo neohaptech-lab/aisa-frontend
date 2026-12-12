@@ -1,4 +1,9 @@
-import { keepPreviousData, useQuery } from '@tanstack/react-query';
+import {
+  keepPreviousData,
+  useMutation,
+  useQuery,
+  useQueryClient,
+} from '@tanstack/react-query';
 import { apiClient } from './client';
 import type {
   DateTimeString,
@@ -6,7 +11,6 @@ import type {
   MoneyString,
   PaginatedResponse,
   UserRef,
-  WarningOut,
 } from './types';
 
 export type BalanceSide = 'debit' | 'credit';
@@ -22,9 +26,14 @@ export interface PartyBalances {
   net_side: BalanceSide;
 }
 
+export interface PartyWarning {
+  code: string;
+  message: string;
+  line?: number | null;
+}
+
 export interface Party {
   id: number;
-  version: number;
   code: string;
   legacy_code: string | null;
   name: string;
@@ -40,11 +49,48 @@ export interface Party {
   opening_side: BalanceSide;
   opening_journal_id: number | null;
   is_active: boolean;
+  balances: PartyBalances;
+  warnings?: PartyWarning[];
+  version: number;
   created_at: DateTimeString;
   created_by: UserRef | null;
   updated_at: DateTimeString | null;
-  balances: PartyBalances;
-  warnings?: WarningOut[];
+}
+
+export interface PartyInput {
+  code?: string | null;
+  legacy_code?: string | null;
+  name: string;
+  is_customer: boolean;
+  is_supplier: boolean;
+  is_loan_party: boolean;
+  phone?: string | null;
+  cnic?: string | null;
+  address?: string | null;
+  credit_limit?: string | null;
+  opening_balance: string;
+  opening_side: 'debit' | 'credit';
+}
+
+export interface PartyUpdate extends PartyInput {
+  version: number;
+}
+
+export interface DuplicateMatch {
+  id: number;
+  code: string;
+  name: string;
+  matched_on: 'phone' | 'cnic';
+}
+
+export interface DuplicateCheckParams {
+  phone?: string;
+  cnic?: string;
+  exclude_id?: number;
+}
+
+export interface DuplicateCheckResponse {
+  matches: DuplicateMatch[];
 }
 
 export interface PartyListParams extends ListParams {
@@ -59,6 +105,7 @@ export type PartyPage = PaginatedResponse<Party>;
 export const partiesKeys = {
   all: ['parties'] as const,
   list: (params: PartyListParams) => [...partiesKeys.all, 'list', params] as const,
+  detail: (partyId: number) => [...partiesKeys.all, 'detail', partyId] as const,
 };
 
 export async function getParties(
@@ -93,5 +140,112 @@ export function useParties(params: PartyListParams = {}) {
     queryKey: partiesKeys.list(params),
     queryFn: () => getParties(params),
     placeholderData: keepPreviousData,
+  });
+}
+
+export async function getParty(partyId: number): Promise<Party> {
+  const response = await apiClient.get<Party>(`/parties/${partyId}`);
+  return response.data;
+}
+
+export function useParty(partyId: number | null, enabled = true) {
+  return useQuery({
+    queryKey: partiesKeys.detail(partyId ?? 0),
+    queryFn: () => getParty(partyId as number),
+    enabled: enabled && partyId !== null,
+    staleTime: 0,
+    gcTime: 0,
+  });
+}
+
+export async function createParty(input: PartyInput): Promise<Party> {
+  const response = await apiClient.post<Party>('/parties', input);
+  return response.data;
+}
+
+export function useCreateParty() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: createParty,
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: partiesKeys.all });
+    },
+  });
+}
+
+export async function updateParty({
+  id,
+  data,
+}: {
+  id: number;
+  data: PartyUpdate;
+}): Promise<Party> {
+  const response = await apiClient.put<Party>(`/parties/${id}`, data);
+  return response.data;
+}
+
+export function useUpdateParty() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: updateParty,
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: partiesKeys.all });
+    },
+  });
+}
+
+export async function deactivateParty(partyId: number): Promise<Party> {
+  const response = await apiClient.post<Party>(`/parties/${partyId}/deactivate`);
+  return response.data;
+}
+
+export function useDeactivateParty() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: deactivateParty,
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: partiesKeys.all });
+    },
+  });
+}
+
+export async function activateParty(partyId: number): Promise<Party> {
+  const response = await apiClient.post<Party>(`/parties/${partyId}/activate`);
+  return response.data;
+}
+
+export function useActivateParty() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: activateParty,
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: partiesKeys.all });
+    },
+  });
+}
+
+export async function checkDuplicateParty(
+  params: DuplicateCheckParams,
+): Promise<DuplicateCheckResponse> {
+  const cleanedPhone = params.phone?.trim();
+  const cleanedCnic = params.cnic?.trim();
+  const response = await apiClient.get<DuplicateCheckResponse>(
+    '/parties/check-duplicate',
+    {
+      params: {
+        ...(cleanedPhone ? { phone: cleanedPhone } : {}),
+        ...(cleanedCnic ? { cnic: cleanedCnic } : {}),
+        ...(params.exclude_id !== undefined
+          ? { exclude_id: params.exclude_id }
+          : {}),
+      },
+    },
+  );
+  return response.data;
+}
+
+export function useCheckDuplicateParty() {
+  return useMutation({
+    mutationFn: checkDuplicateParty,
   });
 }
