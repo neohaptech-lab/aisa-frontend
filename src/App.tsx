@@ -4,6 +4,7 @@ import { ProtectedRoute } from './components/ProtectedRoute';
 import { PlaceholderPage } from './pages/PlaceholderPage';
 import { LoginPage } from './pages/auth/LoginPage';
 import { DashboardPage } from './pages/dashboard/DashboardPage';
+import { ItemsPage } from './pages/items/ItemsPage';
 import { PartiesPage } from './pages/parties/PartiesPage';
 
 function App() {
@@ -21,7 +22,7 @@ function App() {
             element={<PlaceholderPage title="Purchases" />}
           />
           <Route path="/parties" element={<PartiesPage />} />
-          <Route path="/items" element={<PlaceholderPage title="Items" />} />
+          <Route path="/items" element={<ItemsPage />} />
           <Route path="/stock" element={<PlaceholderPage title="Stock" />} />
           <Route
             path="/cash-and-bank"
