@@ -10,7 +10,10 @@ import { ItemsLayout } from './pages/items/ItemsLayout';
 import { ItemsPage } from './pages/items/ItemsPage';
 import { UnitsPage } from './pages/items/UnitsPage';
 import { PartiesPage } from './pages/parties/PartiesPage';
+import { StockAdjustmentsPage } from './pages/stock/StockAdjustmentsPage';
+import { StockLayout } from './pages/stock/StockLayout';
 import { StockPage } from './pages/stock/StockPage';
+import { OpeningStockPage } from './pages/stock/OpeningStockPage';
 
 function App() {
   return (
@@ -33,7 +36,11 @@ function App() {
             <Route path="categories" element={<CategoriesPage />} />
             <Route path="units" element={<UnitsPage />} />
           </Route>
-          <Route path="/stock" element={<StockPage />} />
+          <Route path="/stock" element={<StockLayout />}>
+            <Route index element={<StockPage />} />
+            <Route path="adjustments" element={<StockAdjustmentsPage />} />
+            <Route path="opening" element={<OpeningStockPage />} />
+          </Route>
           <Route
             path="/cash-and-bank"
             element={<PlaceholderPage title="Cash and bank" />}

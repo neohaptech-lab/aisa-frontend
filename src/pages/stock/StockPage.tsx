@@ -284,13 +284,6 @@ export function StockPage() {
 
   return (
     <div>
-      <Typography.Title
-        level={2}
-        style={{ fontSize: 20, fontWeight: 600, marginTop: 0, marginBottom: 24 }}
-      >
-        Stock
-      </Typography.Title>
-
       <Tabs
         defaultActiveKey="all"
         items={[
