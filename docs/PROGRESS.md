@@ -6,6 +6,9 @@
 - Stock counts (`/stock/counts`): list, new/edit drawer, detail drawer, confirm count.
 - Item stock ledger (`/stock/ledger/:itemId`): item switcher, date range, summary cards, table. "Ledger" row action on Items and Stock tables.
 - Item price history: "Price history" row action on Items opens a drawer.
+- Cash and bank accounts (`/cash-and-bank`): list with balance, create/edit drawer, activate/deactivate.
+- Cash transfers (`/cash-and-bank/transfers`): list, new transfer drawer, cancel modal.
+- Customer advances (`/cash-and-bank/advances`): list, record advance drawer, refund drawer.
 
 ## In progress / To do
 - (Other screens not tracked here yet.)

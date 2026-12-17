@@ -16,6 +16,10 @@ import { StockPage } from './pages/stock/StockPage';
 import { OpeningStockPage } from './pages/stock/OpeningStockPage';
 import { StockCountsPage } from './pages/stock/StockCountsPage';
 import { StockLedgerPage } from './pages/stock/StockLedgerPage';
+import { AdvancesPage } from './pages/cash/AdvancesPage';
+import { CashAccountsPage } from './pages/cash/CashAccountsPage';
+import { CashLayout } from './pages/cash/CashLayout';
+import { CashTransfersPage } from './pages/cash/CashTransfersPage';
 
 function App() {
   return (
@@ -45,10 +49,11 @@ function App() {
             <Route path="ledger/:itemId" element={<StockLedgerPage />} />
             <Route path="opening" element={<OpeningStockPage />} />
           </Route>
-          <Route
-            path="/cash-and-bank"
-            element={<PlaceholderPage title="Cash and bank" />}
-          />
+          <Route path="/cash-and-bank" element={<CashLayout />}>
+            <Route index element={<CashAccountsPage />} />
+            <Route path="transfers" element={<CashTransfersPage />} />
+            <Route path="advances" element={<AdvancesPage />} />
+          </Route>
           <Route
             path="/reports"
             element={<PlaceholderPage title="Reports" />}
