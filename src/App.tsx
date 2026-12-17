@@ -4,7 +4,11 @@ import { ProtectedRoute } from './components/ProtectedRoute';
 import { PlaceholderPage } from './pages/PlaceholderPage';
 import { LoginPage } from './pages/auth/LoginPage';
 import { DashboardPage } from './pages/dashboard/DashboardPage';
+import { CategoriesPage } from './pages/items/CategoriesPage';
+import { ItemSetsPage } from './pages/items/ItemSetsPage';
+import { ItemsLayout } from './pages/items/ItemsLayout';
 import { ItemsPage } from './pages/items/ItemsPage';
+import { UnitsPage } from './pages/items/UnitsPage';
 import { PartiesPage } from './pages/parties/PartiesPage';
 import { StockPage } from './pages/stock/StockPage';
 
@@ -23,7 +27,12 @@ function App() {
             element={<PlaceholderPage title="Purchases" />}
           />
           <Route path="/parties" element={<PartiesPage />} />
-          <Route path="/items" element={<ItemsPage />} />
+          <Route path="/items" element={<ItemsLayout />}>
+            <Route index element={<ItemsPage />} />
+            <Route path="sets" element={<ItemSetsPage />} />
+            <Route path="categories" element={<CategoriesPage />} />
+            <Route path="units" element={<UnitsPage />} />
+          </Route>
           <Route path="/stock" element={<StockPage />} />
           <Route
             path="/cash-and-bank"

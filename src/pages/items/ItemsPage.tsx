@@ -1,22 +1,32 @@
-import { useEffect, useState } from 'react';
-import { ReloadOutlined } from '@ant-design/icons';
+import { useEffect, useMemo, useState } from 'react';
+import { EditOutlined, PlusOutlined, ReloadOutlined } from '@ant-design/icons';
 import {
   Alert,
   Button,
   Card,
   Input,
+  Popconfirm,
   Skeleton,
   Space,
   Table,
   Tag,
   Typography,
+  message,
+  notification,
   theme,
 } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
-import { parseApiError, useItems, type Item } from '../../api';
+import { parseApiError } from '../../api/errors';
+import {
+  useActivateItem,
+  useDeactivateItem,
+  useItems,
+  type Item,
+} from '../../api/items';
 import { formatMoney } from '../../utils/format';
+import { ItemFormDrawer } from './ItemFormDrawer';
 
-const columns: ColumnsType<Item> = [
+const baseColumns: ColumnsType<Item> = [
   {
     title: 'Code',
     dataIndex: 'code',
@@ -115,10 +125,21 @@ const columns: ColumnsType<Item> = [
 
 export function ItemsPage() {
   const { token } = theme.useToken();
+  const [messageApi, messageContextHolder] = message.useMessage();
+  const [notificationApi, notificationContextHolder] =
+    notification.useNotification();
+
   const [searchInput, setSearchInput] = useState('');
   const [debouncedSearch, setDebouncedSearch] = useState('');
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(25);
+
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [editingItemId, setEditingItemId] = useState<number | null>(null);
+  const [togglingItemId, setTogglingItemId] = useState<number | null>(null);
+
+  const deactivateMutation = useDeactivateItem();
+  const activateMutation = useActivateItem();
 
   useEffect(() => {
     if (searchInput === debouncedSearch) {
@@ -146,16 +167,152 @@ export function ItemsPage() {
     setPage(1);
   };
 
+  const handleOpenCreate = () => {
+    setEditingItemId(null);
+    setDrawerOpen(true);
+  };
+
+  const handleOpenEdit = (itemId: number) => {
+    setEditingItemId(itemId);
+    setDrawerOpen(true);
+  };
+
+  const handleCloseDrawer = () => {
+    setDrawerOpen(false);
+    setEditingItemId(null);
+  };
+
+  const handleSaved = (savedItem: Item) => {
+    messageApi.success('Item saved');
+    if (savedItem.warnings && savedItem.warnings.length > 0) {
+      notificationApi.warning({
+        title: 'Item saved with warnings',
+        description: (
+          <ul style={{ margin: 0, paddingLeft: 16 }}>
+            {savedItem.warnings.map((warning, index) => (
+              <li key={`${warning.code}-${index}`}>{warning.message}</li>
+            ))}
+          </ul>
+        ),
+      });
+    }
+  };
+
+  const handleDeactivate = async (itemId: number) => {
+    setTogglingItemId(itemId);
+    try {
+      await deactivateMutation.mutateAsync(itemId);
+      await refetch();
+      messageApi.success('Item deactivated');
+    } catch (err) {
+      messageApi.error(parseApiError(err).message);
+    } finally {
+      setTogglingItemId(null);
+    }
+  };
+
+  const handleActivate = async (itemId: number) => {
+    setTogglingItemId(itemId);
+    try {
+      await activateMutation.mutateAsync(itemId);
+      await refetch();
+      messageApi.success('Item activated');
+    } catch (err) {
+      messageApi.error(parseApiError(err).message);
+    } finally {
+      setTogglingItemId(null);
+    }
+  };
+
+  const columns: ColumnsType<Item> = useMemo(
+    () => [
+      ...baseColumns,
+      {
+        title: 'Actions',
+        key: 'actions',
+        width: 170,
+        render: (_, record) => {
+          const isToggling = togglingItemId === record.id;
+          return (
+            <Space size={4}>
+              <Button
+                type="link"
+                size="small"
+                icon={<EditOutlined />}
+                onClick={() => handleOpenEdit(record.id)}
+              >
+                Edit
+              </Button>
+              {record.is_active ? (
+                <Popconfirm
+                  title="Deactivate this item? Its history stays, but it can no longer be used in new entries."
+                  okText="Deactivate"
+                  cancelText="Cancel"
+                  okButtonProps={{
+                    danger: true,
+                    loading: deactivateMutation.isPending && isToggling,
+                  }}
+                  onConfirm={() => {
+                    void handleDeactivate(record.id);
+                  }}
+                >
+                  <Button
+                    type="link"
+                    size="small"
+                    danger
+                    loading={deactivateMutation.isPending && isToggling}
+                  >
+                    Deactivate
+                  </Button>
+                </Popconfirm>
+              ) : (
+                <Popconfirm
+                  title="Activate this item?"
+                  okText="Activate"
+                  cancelText="Cancel"
+                  okButtonProps={{
+                    loading: activateMutation.isPending && isToggling,
+                  }}
+                  onConfirm={() => {
+                    void handleActivate(record.id);
+                  }}
+                >
+                  <Button
+                    type="link"
+                    size="small"
+                    loading={activateMutation.isPending && isToggling}
+                  >
+                    Activate
+                  </Button>
+                </Popconfirm>
+              )}
+            </Space>
+          );
+        },
+      },
+    ],
+    [
+      togglingItemId,
+      deactivateMutation.isPending,
+      activateMutation.isPending,
+    ],
+  );
+
   return (
     <div>
-      <Typography.Title
-        level={2}
-        style={{ fontSize: 20, fontWeight: 600, marginTop: 0, marginBottom: 24 }}
-      >
-        Items
-      </Typography.Title>
+      {messageContextHolder}
+      {notificationContextHolder}
 
-      <div style={{ marginBottom: 16 }}>
+      <div
+        style={{
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          flexWrap: 'wrap',
+          gap: 12,
+          marginBottom: 16,
+        }}
+      >
         <Input.Search
           value={searchInput}
           onChange={(e) => setSearchInput(e.target.value)}
@@ -164,6 +321,14 @@ export function ItemsPage() {
           allowClear
           style={{ width: '100%', maxWidth: 360 }}
         />
+
+        <Button
+          type="primary"
+          icon={<PlusOutlined />}
+          onClick={handleOpenCreate}
+        >
+          New item
+        </Button>
       </div>
 
       {isPending ? (
@@ -221,6 +386,13 @@ export function ItemsPage() {
           />
         </Card>
       )}
+
+      <ItemFormDrawer
+        open={drawerOpen}
+        itemId={editingItemId}
+        onClose={handleCloseDrawer}
+        onSaved={handleSaved}
+      />
     </div>
   );
 }

@@ -6,11 +6,14 @@ Branch flow: feature/* then PR into dev. Never push to main.
 - Layout: sidebar and header shell
 - Dashboard (stub API)
 - Parties: list, create/edit drawer, activate/deactivate
-- Items: list
+- Items: list, create/edit drawer, activate/deactivate
+- Categories: list, create/edit drawer, activate/deactivate
+- Units: list, create/edit drawer, activate/deactivate
+- Item sets: list (expandable lines), create/edit drawer, activate/deactivate
 - Stock: all items and low-stock tabs
 
 ## To do
-- Batch 1: Items form, item sets, stock adjustments, opening stock
+- Batch 1: Stock adjustments, opening stock
 - Batch 2: Purchases
 - Batch 3: Sales
 - Batch 4: Cash and bank, receipts, payments, advances, set-off

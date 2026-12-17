@@ -1,4 +1,9 @@
-import { keepPreviousData, useQuery } from '@tanstack/react-query';
+import {
+  keepPreviousData,
+  useMutation,
+  useQuery,
+  useQueryClient,
+} from '@tanstack/react-query';
 import { apiClient } from './client';
 import type {
   DateTimeString,
@@ -6,6 +11,7 @@ import type {
   PaginatedResponse,
   QuantityString,
   UserRef,
+  WarningOut,
 } from './types';
 
 export interface CategoryRef {
@@ -37,18 +43,42 @@ export interface Item {
   stock_value: MoneyString;
   is_low_stock: boolean;
   is_active: boolean;
+  warnings?: WarningOut[];
   version: number;
   created_at: DateTimeString;
   created_by: UserRef | null;
+}
+
+export interface ItemInput {
+  code: string | null;
+  name: string;
+  category_id: number;
+  unit_id: number;
+  brand: string | null;
+  model: string | null;
+  purchase_price: MoneyString;
+  sale_price: MoneyString;
+  min_stock: QuantityString;
+}
+
+export interface ItemUpdate extends ItemInput {
+  version: number;
 }
 
 export interface ItemListParams {
   page?: number;
   page_size?: number;
   search?: string;
+  sort?: string;
 }
 
 export type ItemPage = PaginatedResponse<Item>;
+
+export const itemsKeys = {
+  all: ['items'] as const,
+  list: (params: ItemListParams) => ['items', params] as const,
+  detail: (itemId: number) => ['items', 'detail', itemId] as const,
+};
 
 export async function getItems(
   params: ItemListParams = {},
@@ -59,6 +89,7 @@ export async function getItems(
       page: params.page ?? 1,
       page_size: params.page_size ?? 25,
       ...(cleanedSearch ? { search: cleanedSearch } : {}),
+      ...(params.sort ? { sort: params.sort } : {}),
     },
   });
   return response.data;
@@ -66,8 +97,89 @@ export async function getItems(
 
 export function useItems(params: ItemListParams = {}) {
   return useQuery({
-    queryKey: ['items', params] as const,
+    queryKey: itemsKeys.list(params),
     queryFn: () => getItems(params),
     placeholderData: keepPreviousData,
+  });
+}
+
+export async function getItem(itemId: number): Promise<Item> {
+  const response = await apiClient.get<Item>(`/items/${itemId}`);
+  return response.data;
+}
+
+export function useItem(itemId: number | null, enabled = true) {
+  return useQuery({
+    queryKey: itemsKeys.detail(itemId ?? 0),
+    queryFn: () => getItem(itemId as number),
+    enabled: enabled && itemId !== null,
+    staleTime: 0,
+    gcTime: 0,
+  });
+}
+
+export async function createItem(input: ItemInput): Promise<Item> {
+  const response = await apiClient.post<Item>('/items', input);
+  return response.data;
+}
+
+export function useCreateItem() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: createItem,
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: itemsKeys.all });
+    },
+  });
+}
+
+export async function updateItem({
+  id,
+  data,
+}: {
+  id: number;
+  data: ItemUpdate;
+}): Promise<Item> {
+  const response = await apiClient.put<Item>(`/items/${id}`, data);
+  return response.data;
+}
+
+export function useUpdateItem() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: updateItem,
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: itemsKeys.all });
+    },
+  });
+}
+
+export async function activateItem(itemId: number): Promise<Item> {
+  const response = await apiClient.post<Item>(`/items/${itemId}/activate`);
+  return response.data;
+}
+
+export function useActivateItem() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: activateItem,
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: itemsKeys.all });
+    },
+  });
+}
+
+export async function deactivateItem(itemId: number): Promise<Item> {
+  const response = await apiClient.post<Item>(`/items/${itemId}/deactivate`);
+  return response.data;
+}
+
+export function useDeactivateItem() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: deactivateItem,
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: itemsKeys.all });
+    },
   });
 }
