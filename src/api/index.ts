@@ -15,3 +15,7 @@ export * from './cashTransfers';
 export * from './advances';
 export * from './partners';
 export * from './partnerTransactions';
+export * from './accounts';
+export * from './loans';
+export * from './expenses';
+export * from './incomes';

@@ -20,6 +20,10 @@ import { AdvancesPage } from './pages/cash/AdvancesPage';
 import { CashAccountsPage } from './pages/cash/CashAccountsPage';
 import { CashLayout } from './pages/cash/CashLayout';
 import { CashTransfersPage } from './pages/cash/CashTransfersPage';
+import { ExpensesPage } from './pages/incomeExpenses/ExpensesPage';
+import { IncomeExpensesLayout } from './pages/incomeExpenses/IncomeExpensesLayout';
+import { IncomesPage } from './pages/incomeExpenses/IncomesPage';
+import { LoansPage } from './pages/loans/LoansPage';
 import { PartnersPage } from './pages/partners/PartnersPage';
 
 function App() {
@@ -56,6 +60,14 @@ function App() {
             <Route path="advances" element={<AdvancesPage />} />
           </Route>
           <Route path="/partners" element={<PartnersPage />} />
+          <Route path="/loans" element={<LoansPage />} />
+          <Route
+            path="/income-and-expenses"
+            element={<IncomeExpensesLayout />}
+          >
+            <Route index element={<ExpensesPage />} />
+            <Route path="other-income" element={<IncomesPage />} />
+          </Route>
           <Route
             path="/reports"
             element={<PlaceholderPage title="Reports" />}

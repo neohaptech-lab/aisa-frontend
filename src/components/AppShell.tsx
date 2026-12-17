@@ -1,4 +1,5 @@
 import {
+  AccountBookOutlined,
   AppstoreOutlined,
   BankOutlined,
   BarChartOutlined,
@@ -11,6 +12,7 @@ import {
   TeamOutlined,
   UsergroupAddOutlined,
   UserOutlined,
+  WalletOutlined,
 } from '@ant-design/icons';
 import {
   Button,
@@ -35,6 +37,12 @@ const NAV_ITEMS: MenuProps['items'] = [
   { key: '/stock', icon: <DatabaseOutlined />, label: 'Stock' },
   { key: '/cash-and-bank', icon: <BankOutlined />, label: 'Cash and bank' },
   { key: '/partners', icon: <UsergroupAddOutlined />, label: 'Partners' },
+  { key: '/loans', icon: <WalletOutlined />, label: 'Loans' },
+  {
+    key: '/income-and-expenses',
+    icon: <AccountBookOutlined />,
+    label: 'Income and expenses',
+  },
   { key: '/reports', icon: <BarChartOutlined />, label: 'Reports' },
   { key: '/settings', icon: <SettingOutlined />, label: 'Settings' },
 ];
@@ -48,6 +56,8 @@ const NAV_KEYS = [
   '/stock',
   '/cash-and-bank',
   '/partners',
+  '/loans',
+  '/income-and-expenses',
   '/reports',
   '/settings',
 ];

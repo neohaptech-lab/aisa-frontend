@@ -10,6 +10,8 @@
 - Cash transfers (`/cash-and-bank/transfers`): list, new transfer drawer, cancel modal.
 - Customer advances (`/cash-and-bank/advances`): list, record advance drawer, refund drawer.
 - Partners (`/partners`): partners list + drawer, sharing ratios (history + change drawer), capital and drawings (list, new transaction, cancel modal).
+- Loans (`/loans`): "Loans given" and "Loans taken" tabs, overdue row highlight + tag, new loan drawer, record recovery / repayment drawer, detail drawer, Administrator write-off modal, cancel modal.
+- Income and expenses (`/income-and-expenses`, `/income-and-expenses/other-income`): "Expenses" and "Other income" tabs with search, date range and account filters, Direct/Indirect tags, new expense / income drawers, detail drawers, cancel modals.
 
 ## In progress / To do
 - (Other screens not tracked here yet.)
