@@ -5,6 +5,7 @@ import { Navigate, useNavigate } from 'react-router-dom';
 import {
   getStoredToken,
   parseApiError,
+  useFirstRunStatus,
   useLogin,
   type CleanApiError,
   type LoginRequest,
@@ -25,6 +26,8 @@ export function LoginPage() {
   const { token } = theme.useToken();
   const navigate = useNavigate();
   const loginMutation = useLogin();
+  const hasToken = Boolean(getStoredToken());
+  const firstRunQuery = useFirstRunStatus(!hasToken);
   const [showSlowNotice, setShowSlowNotice] = useState(false);
 
   const isPending = loginMutation.isPending;
@@ -42,8 +45,12 @@ export function LoginPage() {
     };
   }, [isPending]);
 
-  if (getStoredToken()) {
+  if (hasToken) {
     return <Navigate to="/dashboard" replace />;
+  }
+
+  if (firstRunQuery.data?.required) {
+    return <Navigate to="/setup" replace />;
   }
 
   const handleFinish = (values: LoginRequest) => {

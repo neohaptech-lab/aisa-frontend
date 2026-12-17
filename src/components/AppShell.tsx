@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   AccountBookOutlined,
   AppstoreOutlined,
@@ -7,6 +7,7 @@ import {
   BookOutlined,
   DashboardOutlined,
   DatabaseOutlined,
+  KeyOutlined,
   LogoutOutlined,
   SettingOutlined,
   ShoppingCartOutlined,
@@ -18,10 +19,10 @@ import {
 } from '@ant-design/icons';
 import {
   Button,
+  Dropdown,
   Layout,
   Menu,
   Skeleton,
-  Space,
   Typography,
   theme,
   type MenuProps,
@@ -30,7 +31,7 @@ import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useCurrentUser, useLogout } from '../api';
 import aisaMark from '../assets/brand/aisa-mark.svg';
 
-const NAV_ITEMS: MenuProps['items'] = [
+const BASE_NAV_ITEMS: NonNullable<MenuProps['items']> = [
   { key: '/dashboard', icon: <DashboardOutlined />, label: 'Dashboard' },
   { key: '/sales', icon: <ShoppingCartOutlined />, label: 'Sales' },
   { key: '/purchases', icon: <ShoppingOutlined />, label: 'Purchases' },
@@ -57,8 +58,17 @@ const NAV_ITEMS: MenuProps['items'] = [
     ],
   },
   { key: '/reports', icon: <BarChartOutlined />, label: 'Reports' },
-  { key: '/settings', icon: <SettingOutlined />, label: 'Settings' },
 ];
+
+const SETTINGS_GROUP_ITEM: NonNullable<MenuProps['items']>[number] = {
+  key: 'settings-group',
+  icon: <SettingOutlined />,
+  label: 'Settings',
+  children: [
+    { key: '/settings', label: 'Settings' },
+    { key: '/settings/users', label: 'Users' },
+  ],
+};
 
 const NAV_KEYS = [
   '/dashboard',
@@ -76,14 +86,15 @@ const NAV_KEYS = [
   '/accounting/commission',
   '/accounting/donations',
   '/reports',
+  '/settings/users',
   '/settings',
 ];
 
-function getSelectedKey(pathname: string): string {
+function getSelectedKeys(pathname: string): string[] {
   const matched = NAV_KEYS.find(
     (key) => pathname === key || pathname.startsWith(`${key}/`),
   );
-  return matched ?? '/dashboard';
+  return matched ? [matched] : [];
 }
 
 export function AppShell() {
@@ -93,13 +104,31 @@ export function AppShell() {
   const { data: user, isPending: isUserPending } = useCurrentUser(true);
   const logoutMutation = useLogout();
 
-  const selectedKey = getSelectedKey(location.pathname);
+  const isAdministrator = user?.role === 'administrator';
+
+  const navItems = useMemo<MenuProps['items']>(
+    () =>
+      isAdministrator
+        ? [...BASE_NAV_ITEMS, SETTINGS_GROUP_ITEM]
+        : BASE_NAV_ITEMS,
+    [isAdministrator],
+  );
+
+  const selectedKeys = getSelectedKeys(location.pathname);
   const [openKeys, setOpenKeys] = useState<string[]>(['accounting']);
 
   useEffect(() => {
     if (location.pathname.startsWith('/accounting/')) {
       setOpenKeys((prev) =>
         prev.includes('accounting') ? prev : [...prev, 'accounting'],
+      );
+    }
+    if (
+      location.pathname === '/settings' ||
+      location.pathname.startsWith('/settings/')
+    ) {
+      setOpenKeys((prev) =>
+        prev.includes('settings-group') ? prev : [...prev, 'settings-group'],
       );
     }
   }, [location.pathname]);
@@ -111,6 +140,14 @@ export function AppShell() {
       },
     });
   };
+
+  const userMenuItems: MenuProps['items'] = [
+    {
+      key: '/account/password',
+      icon: <KeyOutlined />,
+      label: 'Change password',
+    },
+  ];
 
   return (
     <Layout style={{ minHeight: '100vh' }}>
@@ -150,10 +187,10 @@ export function AppShell() {
 
         <Menu
           mode="inline"
-          selectedKeys={[selectedKey]}
+          selectedKeys={selectedKeys}
           openKeys={openKeys}
           onOpenChange={(keys) => setOpenKeys(keys)}
-          items={NAV_ITEMS}
+          items={navItems}
           onClick={({ key }) => {
             if (key.startsWith('/')) {
               navigate(key);
@@ -176,12 +213,21 @@ export function AppShell() {
           {isUserPending ? (
             <Skeleton.Input active size="small" style={{ width: 120 }} />
           ) : (
-            <Space size={8}>
-              <UserOutlined style={{ color: token.colorTextSecondary }} />
-              <Typography.Text>
+            <Dropdown
+              trigger={['hover']}
+              menu={{
+                items: userMenuItems,
+                onClick: () => navigate('/account/password'),
+              }}
+            >
+              <Button
+                type="text"
+                icon={<UserOutlined />}
+                onClick={() => navigate('/account/password')}
+              >
                 {user?.full_name ?? user?.username ?? ''}
-              </Typography.Text>
-            </Space>
+              </Button>
+            </Dropdown>
           )}
 
           <Button

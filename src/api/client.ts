@@ -35,7 +35,10 @@ apiClient.interceptors.response.use(
   (error: unknown) => {
     if (axios.isAxiosError(error) && error.response?.status === 401) {
       clearStoredToken();
-      if (window.location.pathname !== '/login') {
+      if (
+        window.location.pathname !== '/login' &&
+        window.location.pathname !== '/setup'
+      ) {
         window.location.assign('/login');
       }
     }

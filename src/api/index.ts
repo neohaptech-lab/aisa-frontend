@@ -22,3 +22,7 @@ export * from './donations';
 export * from './loans';
 export * from './expenses';
 export * from './incomes';
+export * from './users';
+export * from './settings';
+export * from './fiscalYears';
+export * from './setup';

@@ -2,7 +2,9 @@ import { Navigate, Route, Routes } from 'react-router-dom';
 import { AppShell } from './components/AppShell';
 import { ProtectedRoute } from './components/ProtectedRoute';
 import { PlaceholderPage } from './pages/PlaceholderPage';
+import { ChangePasswordPage } from './pages/account/ChangePasswordPage';
 import { LoginPage } from './pages/auth/LoginPage';
+import { SetupPage } from './pages/auth/SetupPage';
 import { DashboardPage } from './pages/dashboard/DashboardPage';
 import { CategoriesPage } from './pages/items/CategoriesPage';
 import { ItemSetsPage } from './pages/items/ItemSetsPage';
@@ -29,11 +31,14 @@ import { ChartOfAccountsPage } from './pages/accounting/ChartOfAccountsPage';
 import { CommissionPage } from './pages/accounting/CommissionPage';
 import { DonationsPage } from './pages/accounting/DonationsPage';
 import { OpeningBalancesPage } from './pages/accounting/OpeningBalancesPage';
+import { SettingsPage } from './pages/settings/SettingsPage';
+import { UsersPage } from './pages/users/UsersPage';
 
 function App() {
   return (
     <Routes>
       <Route path="/login" element={<LoginPage />} />
+      <Route path="/setup" element={<SetupPage />} />
 
       <Route element={<ProtectedRoute />}>
         <Route element={<AppShell />}>
@@ -120,10 +125,9 @@ function App() {
             path="/reports"
             element={<PlaceholderPage title="Reports" />}
           />
-          <Route
-            path="/settings"
-            element={<PlaceholderPage title="Settings" />}
-          />
+          <Route path="/settings" element={<SettingsPage />} />
+          <Route path="/settings/users" element={<UsersPage />} />
+          <Route path="/account/password" element={<ChangePasswordPage />} />
           <Route path="*" element={<Navigate to="/dashboard" replace />} />
         </Route>
       </Route>

@@ -16,6 +16,11 @@
 - Opening balances (`/accounting/opening-balances`): draft editing of account debit/credit lines, add postable accounts, server-returned total debit / total credit / difference, save draft, and post to ledger (read-only once posted).
 - Commission (`/accounting/commission`): "Commission rules" tab (salespersons/agents list, create/edit rule drawer, activate/deactivate) and "Commission statement" tab (salesperson + date range with API-returned summary cards and ledger rows).
 - Donations (`/accounting/donations`): "Donations" tab (list, new donation drawer, detail drawer, cancel modal) and "Donation rule" tab (percentage of net profit and frequency via `/settings/options`).
+- Users (`/settings/users`): searchable list with Role and Status tags, new/edit user drawer, activate/deactivate with confirmation and server error handling, reset password modal with temporary password entry/generation.
+- Settings (`/settings`): "Company profile" tab (showroom details + logo upload), "Fiscal year" tab (current fiscal year, monthly periods table, create fiscal year drawer), "Default accounts" tab (22 default posting account mappings), and "Business settings" tab (negative stock allowed, selling below cost rule, 16 document number prefixes).
+- Change password (`/account/password`): reachable from the user name in the header, validates password strength and confirmation, displays server error messages.
+- Role-based menu: hides the Settings group (`/settings` and `/settings/users`) from non-Administrator users based on `/auth/me`.
+- First-run setup (`/setup`): public route shown only when `/setup/first-run` reports setup is required; creates initial administrator, showroom profile and fiscal year, then redirects to `/login`.
 
 ## In progress / To do
 - (Other screens not tracked here yet.)
