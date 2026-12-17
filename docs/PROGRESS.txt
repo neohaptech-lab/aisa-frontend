@@ -1,0 +1,21 @@
+# AISA frontend progress
+Branch flow: feature/* then PR into dev. Never push to main.
+
+## Done
+- Auth: login, protected routes, logout
+- Layout: sidebar and header shell
+- Dashboard (stub API)
+- Parties: list, create/edit drawer, activate/deactivate
+- Items: list
+- Stock: all items and low-stock tabs
+
+## To do
+- Batch 1: Items form, item sets, stock adjustments, opening stock
+- Batch 2: Purchases
+- Batch 3: Sales
+- Batch 4: Cash and bank, receipts, payments, advances, set-off
+- Batch 5: Loans, expenses, income, partners
+- Batch 6: Chart of accounts, journals, commission, donation
+- Batch 7: Setup, users, first-run, change password
+- Batch 8-9: Reports
+- Batch 10: Period closing, audit trail, backup

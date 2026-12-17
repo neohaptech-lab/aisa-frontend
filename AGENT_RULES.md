@@ -21,3 +21,4 @@ API (from my team lead):
 
 Git: do NOT run any git commands. I do git myself. Never create or commit .env files.
 Code: TypeScript, no "any", small components, pages in src/pages/<module>/, shared components in src/components/.
+CONTRACTS: Endpoint paths and fields for each module are in docs/contracts/<module>.md (compact, generated from the live API). Use them as the only API source. Never open openapi.json or any website. Progress is tracked in docs/PROGRESS.md: update it when screens are finished.

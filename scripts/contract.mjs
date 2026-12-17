@@ -4,6 +4,7 @@ import path from 'node:path';
 const SPEC_URL = process.env.AISA_SPEC_URL || 'https://aisa-api-dev.onrender.com/openapi.json';
 const OUT_DIR = path.join(process.cwd(), 'docs', 'contracts');
 const queries = process.argv.slice(2).filter(a => !a.startsWith('--'));
+const EXACT = process.argv.includes('--exact');
 const METHODS = ['get', 'post', 'put', 'patch', 'delete'];
 let SPEC = null;
 
@@ -242,7 +243,7 @@ function tagsOf(item) {
 
 function findPaths(paths, q) {
   const qs = stem(q);
-  const entries = Object.entries(paths);
+  const entries = Object.entries(paths); if (EXACT) { return entries.filter(([p]) => clean(segsOf(p)[0] || '') === clean(q)).sort((x, y) => x[0].localeCompare(y[0])); }
   let hit = entries.filter(([p, item]) => {
     const first = segsOf(p)[0];
     return (first && close(stem(first), qs)) || tagsOf(item).some(t => close(stem(t), qs));
