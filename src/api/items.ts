@@ -1,4 +1,4 @@
-import {
+﻿import {
   keepPreviousData,
   useMutation,
   useQuery,
@@ -6,6 +6,7 @@ import {
 } from '@tanstack/react-query';
 import { apiClient } from './client';
 import type {
+  DateString,
   DateTimeString,
   MoneyString,
   PaginatedResponse,
@@ -181,5 +182,31 @@ export function useDeactivateItem() {
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: itemsKeys.all });
     },
+  });
+}
+
+export interface ItemPriceHistoryRow {
+  date: DateString;
+  old_sale_price: MoneyString;
+  new_sale_price: MoneyString;
+  changed_by: UserRef | null;
+}
+
+export async function getItemPriceHistory(
+  itemId: number,
+): Promise<ItemPriceHistoryRow[]> {
+  const response = await apiClient.get<ItemPriceHistoryRow[]>(
+    `/items/${itemId}/price-history`,
+  );
+  return response.data;
+}
+
+export function useItemPriceHistory(itemId: number | null) {
+  return useQuery({
+    queryKey: [...itemsKeys.all, 'price-history', itemId] as const,
+    queryFn: () => getItemPriceHistory(itemId as number),
+    enabled: itemId !== null,
+    staleTime: 0,
+    gcTime: 0,
   });
 }

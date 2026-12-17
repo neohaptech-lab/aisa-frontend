@@ -13,6 +13,7 @@ import {
   theme,
 } from 'antd';
 import type { ColumnsType, TablePaginationConfig } from 'antd/es/table';
+import { Link } from 'react-router-dom';
 import { parseApiError, useItems, type Item } from '../../api';
 import { useLowStock } from '../../api/stock';
 import { formatMoney } from '../../utils/format';
@@ -106,6 +107,14 @@ const columns: ColumnsType<Item> = [
           Low stock
         </Tag>
       ) : null,
+  },
+  {
+    title: 'Actions',
+    key: 'actions',
+    width: 90,
+    render: (_, record) => (
+      <Link to={`/stock/ledger/${record.id}`}>Ledger</Link>
+    ),
   },
 ];
 

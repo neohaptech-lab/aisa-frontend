@@ -14,6 +14,8 @@ import { StockAdjustmentsPage } from './pages/stock/StockAdjustmentsPage';
 import { StockLayout } from './pages/stock/StockLayout';
 import { StockPage } from './pages/stock/StockPage';
 import { OpeningStockPage } from './pages/stock/OpeningStockPage';
+import { StockCountsPage } from './pages/stock/StockCountsPage';
+import { StockLedgerPage } from './pages/stock/StockLedgerPage';
 
 function App() {
   return (
@@ -39,6 +41,8 @@ function App() {
           <Route path="/stock" element={<StockLayout />}>
             <Route index element={<StockPage />} />
             <Route path="adjustments" element={<StockAdjustmentsPage />} />
+            <Route path="counts" element={<StockCountsPage />} />
+            <Route path="ledger/:itemId" element={<StockLedgerPage />} />
             <Route path="opening" element={<OpeningStockPage />} />
           </Route>
           <Route

@@ -4,6 +4,7 @@ import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 const TAB_ITEMS = [
   { key: '/stock', label: 'Stock levels' },
   { key: '/stock/adjustments', label: 'Adjustments' },
+  { key: '/stock/counts', label: 'Counts' },
   { key: '/stock/opening', label: 'Opening stock' },
 ];
 

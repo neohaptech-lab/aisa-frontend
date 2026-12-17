@@ -16,6 +16,7 @@ import {
   theme,
 } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
+import { Link } from 'react-router-dom';
 import { parseApiError } from '../../api/errors';
 import {
   useActivateItem,
@@ -25,6 +26,7 @@ import {
 } from '../../api/items';
 import { formatMoney } from '../../utils/format';
 import { ItemFormDrawer } from './ItemFormDrawer';
+import { ItemPriceHistoryDrawer } from './ItemPriceHistoryDrawer';
 
 const baseColumns: ColumnsType<Item> = [
   {
@@ -137,6 +139,7 @@ export function ItemsPage() {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [editingItemId, setEditingItemId] = useState<number | null>(null);
   const [togglingItemId, setTogglingItemId] = useState<number | null>(null);
+  const [priceHistoryItem, setPriceHistoryItem] = useState<Item | null>(null);
 
   const deactivateMutation = useDeactivateItem();
   const activateMutation = useActivateItem();
@@ -230,7 +233,7 @@ export function ItemsPage() {
       {
         title: 'Actions',
         key: 'actions',
-        width: 170,
+        width: 330,
         render: (_, record) => {
           const isToggling = togglingItemId === record.id;
           return (
@@ -242,6 +245,14 @@ export function ItemsPage() {
                 onClick={() => handleOpenEdit(record.id)}
               >
                 Edit
+              </Button>
+              <Link to={`/stock/ledger/${record.id}`}>Ledger</Link>
+              <Button
+                type="link"
+                size="small"
+                onClick={() => setPriceHistoryItem(record)}
+              >
+                Price history
               </Button>
               {record.is_active ? (
                 <Popconfirm
@@ -392,6 +403,11 @@ export function ItemsPage() {
         itemId={editingItemId}
         onClose={handleCloseDrawer}
         onSaved={handleSaved}
+      />
+      <ItemPriceHistoryDrawer
+        itemId={priceHistoryItem?.id ?? null}
+        itemName={priceHistoryItem?.name}
+        onClose={() => setPriceHistoryItem(null)}
       />
     </div>
   );
