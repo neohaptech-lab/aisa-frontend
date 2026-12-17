@@ -9,6 +9,7 @@
 - Cash and bank accounts (`/cash-and-bank`): list with balance, create/edit drawer, activate/deactivate.
 - Cash transfers (`/cash-and-bank/transfers`): list, new transfer drawer, cancel modal.
 - Customer advances (`/cash-and-bank/advances`): list, record advance drawer, refund drawer.
+- Partners (`/partners`): partners list + drawer, sharing ratios (history + change drawer), capital and drawings (list, new transaction, cancel modal).
 
 ## In progress / To do
 - (Other screens not tracked here yet.)

@@ -20,6 +20,7 @@ import { AdvancesPage } from './pages/cash/AdvancesPage';
 import { CashAccountsPage } from './pages/cash/CashAccountsPage';
 import { CashLayout } from './pages/cash/CashLayout';
 import { CashTransfersPage } from './pages/cash/CashTransfersPage';
+import { PartnersPage } from './pages/partners/PartnersPage';
 
 function App() {
   return (
@@ -54,6 +55,7 @@ function App() {
             <Route path="transfers" element={<CashTransfersPage />} />
             <Route path="advances" element={<AdvancesPage />} />
           </Route>
+          <Route path="/partners" element={<PartnersPage />} />
           <Route
             path="/reports"
             element={<PlaceholderPage title="Reports" />}

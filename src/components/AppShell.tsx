@@ -9,6 +9,7 @@ import {
   ShoppingCartOutlined,
   ShoppingOutlined,
   TeamOutlined,
+  UsergroupAddOutlined,
   UserOutlined,
 } from '@ant-design/icons';
 import {
@@ -33,6 +34,7 @@ const NAV_ITEMS: MenuProps['items'] = [
   { key: '/items', icon: <AppstoreOutlined />, label: 'Items' },
   { key: '/stock', icon: <DatabaseOutlined />, label: 'Stock' },
   { key: '/cash-and-bank', icon: <BankOutlined />, label: 'Cash and bank' },
+  { key: '/partners', icon: <UsergroupAddOutlined />, label: 'Partners' },
   { key: '/reports', icon: <BarChartOutlined />, label: 'Reports' },
   { key: '/settings', icon: <SettingOutlined />, label: 'Settings' },
 ];
@@ -45,6 +47,7 @@ const NAV_KEYS = [
   '/items',
   '/stock',
   '/cash-and-bank',
+  '/partners',
   '/reports',
   '/settings',
 ];

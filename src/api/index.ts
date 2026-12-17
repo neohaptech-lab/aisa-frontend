@@ -13,3 +13,5 @@ export * from './openingStock';
 export * from './cash';
 export * from './cashTransfers';
 export * from './advances';
+export * from './partners';
+export * from './partnerTransactions';
