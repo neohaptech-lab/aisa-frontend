@@ -25,6 +25,10 @@ import { IncomeExpensesLayout } from './pages/incomeExpenses/IncomeExpensesLayou
 import { IncomesPage } from './pages/incomeExpenses/IncomesPage';
 import { LoansPage } from './pages/loans/LoansPage';
 import { PartnersPage } from './pages/partners/PartnersPage';
+import { ChartOfAccountsPage } from './pages/accounting/ChartOfAccountsPage';
+import { CommissionPage } from './pages/accounting/CommissionPage';
+import { DonationsPage } from './pages/accounting/DonationsPage';
+import { OpeningBalancesPage } from './pages/accounting/OpeningBalancesPage';
 
 function App() {
   return (
@@ -68,6 +72,50 @@ function App() {
             <Route index element={<ExpensesPage />} />
             <Route path="other-income" element={<IncomesPage />} />
           </Route>
+          <Route
+            path="/accounting"
+            element={<Navigate to="/accounting/accounts" replace />}
+          />
+          <Route
+            path="/accounting/accounts"
+            element={<ChartOfAccountsPage />}
+          />
+          <Route
+            path="/accounting/opening-balances"
+            element={<OpeningBalancesPage />}
+          />
+          <Route
+            path="/accounting/commission"
+            element={<CommissionPage />}
+          />
+          <Route
+            path="/accounting/donations"
+            element={<DonationsPage />}
+          />
+          <Route
+            path="/accounts"
+            element={<Navigate to="/accounting/accounts" replace />}
+          />
+          <Route
+            path="/chart-of-accounts"
+            element={<Navigate to="/accounting/accounts" replace />}
+          />
+          <Route
+            path="/opening-balances"
+            element={<Navigate to="/accounting/opening-balances" replace />}
+          />
+          <Route
+            path="/commission"
+            element={<Navigate to="/accounting/commission" replace />}
+          />
+          <Route
+            path="/commissions"
+            element={<Navigate to="/accounting/commission" replace />}
+          />
+          <Route
+            path="/donations"
+            element={<Navigate to="/accounting/donations" replace />}
+          />
           <Route
             path="/reports"
             element={<PlaceholderPage title="Reports" />}

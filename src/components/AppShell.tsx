@@ -1,8 +1,10 @@
+import { useEffect, useState } from 'react';
 import {
   AccountBookOutlined,
   AppstoreOutlined,
   BankOutlined,
   BarChartOutlined,
+  BookOutlined,
   DashboardOutlined,
   DatabaseOutlined,
   LogoutOutlined,
@@ -43,6 +45,17 @@ const NAV_ITEMS: MenuProps['items'] = [
     icon: <AccountBookOutlined />,
     label: 'Income and expenses',
   },
+  {
+    key: 'accounting',
+    icon: <BookOutlined />,
+    label: 'Accounting',
+    children: [
+      { key: '/accounting/accounts', label: 'Chart of accounts' },
+      { key: '/accounting/opening-balances', label: 'Opening balances' },
+      { key: '/accounting/commission', label: 'Commission' },
+      { key: '/accounting/donations', label: 'Donations' },
+    ],
+  },
   { key: '/reports', icon: <BarChartOutlined />, label: 'Reports' },
   { key: '/settings', icon: <SettingOutlined />, label: 'Settings' },
 ];
@@ -58,6 +71,10 @@ const NAV_KEYS = [
   '/partners',
   '/loans',
   '/income-and-expenses',
+  '/accounting/accounts',
+  '/accounting/opening-balances',
+  '/accounting/commission',
+  '/accounting/donations',
   '/reports',
   '/settings',
 ];
@@ -77,6 +94,15 @@ export function AppShell() {
   const logoutMutation = useLogout();
 
   const selectedKey = getSelectedKey(location.pathname);
+  const [openKeys, setOpenKeys] = useState<string[]>(['accounting']);
+
+  useEffect(() => {
+    if (location.pathname.startsWith('/accounting/')) {
+      setOpenKeys((prev) =>
+        prev.includes('accounting') ? prev : [...prev, 'accounting'],
+      );
+    }
+  }, [location.pathname]);
 
   const handleLogout = () => {
     logoutMutation.mutate(undefined, {
@@ -125,8 +151,14 @@ export function AppShell() {
         <Menu
           mode="inline"
           selectedKeys={[selectedKey]}
+          openKeys={openKeys}
+          onOpenChange={(keys) => setOpenKeys(keys)}
           items={NAV_ITEMS}
-          onClick={({ key }) => navigate(key)}
+          onClick={({ key }) => {
+            if (key.startsWith('/')) {
+              navigate(key);
+            }
+          }}
           style={{ borderInlineEnd: 0, padding: 8 }}
         />
       </Layout.Sider>
