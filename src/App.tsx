@@ -1,8 +1,9 @@
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { AppShell } from './components/AppShell';
 import { ProtectedRoute } from './components/ProtectedRoute';
-import { PlaceholderPage } from './pages/PlaceholderPage';
 import { ChangePasswordPage } from './pages/account/ChangePasswordPage';
+import { ReportsPage } from './pages/reports/ReportsPage';
+import { ReportViewPage } from './pages/reports/ReportViewPage';
 import { LoginPage } from './pages/auth/LoginPage';
 import { SetupPage } from './pages/auth/SetupPage';
 import { DashboardPage } from './pages/dashboard/DashboardPage';
@@ -182,10 +183,8 @@ function App() {
             path="/donations"
             element={<Navigate to="/accounting/donations" replace />}
           />
-          <Route
-            path="/reports"
-            element={<PlaceholderPage title="Reports" />}
-          />
+          <Route path="/reports" element={<ReportsPage />} />
+          <Route path="/reports/:reportName" element={<ReportViewPage />} />
           <Route path="/settings" element={<SettingsPage />} />
           <Route path="/settings/users" element={<UsersPage />} />
           <Route path="/account/password" element={<ChangePasswordPage />} />

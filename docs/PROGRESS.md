@@ -29,6 +29,7 @@
 - Change password (`/account/password`): reachable from the user name in the header, validates password strength and confirmation, displays server error messages.
 - Role-based menu: hides the Settings group (`/settings` and `/settings/users`) from non-Administrator users based on `/auth/me`.
 - First-run setup (`/setup`): public route shown only when `/setup/first-run` reports setup is required; creates initial administrator, showroom profile and fiscal year, then redirects to `/login`.
+- Reports (`/reports`, `/reports/:reportName`): categorized reports landing page powered by `GET /reports`, shared `ReportPage` shell with date/entity filters, Print (`window.print()`), Excel/PDF export with `501 NOT_IMPLEMENTED_IN_STUB` handling, specialized `trial-balance` view, and dynamic structured `ReportDataView` rendering API-returned tables and totals.
 
 ## In progress / To do
 - (Other screens not tracked here yet.)
