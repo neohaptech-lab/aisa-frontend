@@ -41,6 +41,8 @@ import { PartnersPage } from './pages/partners/PartnersPage';
 import { ChartOfAccountsPage } from './pages/accounting/ChartOfAccountsPage';
 import { CommissionPage } from './pages/accounting/CommissionPage';
 import { DonationsPage } from './pages/accounting/DonationsPage';
+import { JournalNewPage } from './pages/accounting/JournalNewPage';
+import { JournalsPage } from './pages/accounting/JournalsPage';
 import { OpeningBalancesPage } from './pages/accounting/OpeningBalancesPage';
 import { SettingsPage } from './pages/settings/SettingsPage';
 import { UsersPage } from './pages/users/UsersPage';
@@ -133,6 +135,14 @@ function App() {
             element={<OpeningBalancesPage />}
           />
           <Route
+            path="/accounting/journals"
+            element={<JournalsPage />}
+          />
+          <Route
+            path="/accounting/journals/new"
+            element={<JournalNewPage />}
+          />
+          <Route
             path="/accounting/commission"
             element={<CommissionPage />}
           />
@@ -151,6 +161,14 @@ function App() {
           <Route
             path="/opening-balances"
             element={<Navigate to="/accounting/opening-balances" replace />}
+          />
+          <Route
+            path="/journals"
+            element={<Navigate to="/accounting/journals" replace />}
+          />
+          <Route
+            path="/journals/new"
+            element={<Navigate to="/accounting/journals/new" replace />}
           />
           <Route
             path="/commission"

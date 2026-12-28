@@ -24,6 +24,7 @@ export * from './partners';
 export * from './partnerTransactions';
 export * from './accounts';
 export * from './openingBalances';
+export * from './journals';
 export * from './commissions';
 export * from './donations';
 export * from './loans';

@@ -53,6 +53,7 @@ const BASE_NAV_ITEMS: NonNullable<MenuProps['items']> = [
     children: [
       { key: '/accounting/accounts', label: 'Chart of accounts' },
       { key: '/accounting/opening-balances', label: 'Opening balances' },
+      { key: '/accounting/journals', label: 'Journal vouchers' },
       { key: '/accounting/commission', label: 'Commission' },
       { key: '/accounting/donations', label: 'Donations' },
     ],
@@ -83,6 +84,7 @@ const NAV_KEYS = [
   '/income-and-expenses',
   '/accounting/accounts',
   '/accounting/opening-balances',
+  '/accounting/journals',
   '/accounting/commission',
   '/accounting/donations',
   '/reports',
