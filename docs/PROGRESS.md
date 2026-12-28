@@ -1,6 +1,8 @@
 # Progress
 
 ## Done
+- Purchases (`/purchases`, `/purchases/new`): list with debounced search and server pagination, detail drawer, cancel modal, and new purchase entry form with live `/purchases/calculate` totals, direct costs, and settlements.
+- Purchase returns (`/purchases/returns`): list, detail drawer, new return drawer (linked to original purchase via `/purchases/{id}/returnable` or standalone), and cancel modal.
 - Stock adjustments (`/stock/adjustments`): list, detail drawer, new adjustment drawer, cancel modal.
 - Opening stock (`/stock/opening`): draft editing, save draft, post, read-only when posted.
 - Stock counts (`/stock/counts`): list, new/edit drawer, detail drawer, confirm count.

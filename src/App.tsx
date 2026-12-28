@@ -12,6 +12,10 @@ import { ItemsLayout } from './pages/items/ItemsLayout';
 import { ItemsPage } from './pages/items/ItemsPage';
 import { UnitsPage } from './pages/items/UnitsPage';
 import { PartiesPage } from './pages/parties/PartiesPage';
+import { PurchaseNewPage } from './pages/purchases/PurchaseNewPage';
+import { PurchaseReturnsPage } from './pages/purchases/PurchaseReturnsPage';
+import { PurchasesLayout } from './pages/purchases/PurchasesLayout';
+import { PurchasesPage } from './pages/purchases/PurchasesPage';
 import { StockAdjustmentsPage } from './pages/stock/StockAdjustmentsPage';
 import { StockLayout } from './pages/stock/StockLayout';
 import { StockPage } from './pages/stock/StockPage';
@@ -45,10 +49,11 @@ function App() {
           <Route path="/" element={<Navigate to="/dashboard" replace />} />
           <Route path="/dashboard" element={<DashboardPage />} />
           <Route path="/sales" element={<PlaceholderPage title="Sales" />} />
-          <Route
-            path="/purchases"
-            element={<PlaceholderPage title="Purchases" />}
-          />
+          <Route path="/purchases" element={<PurchasesLayout />}>
+            <Route index element={<PurchasesPage />} />
+            <Route path="returns" element={<PurchaseReturnsPage />} />
+          </Route>
+          <Route path="/purchases/new" element={<PurchaseNewPage />} />
           <Route path="/parties" element={<PartiesPage />} />
           <Route path="/items" element={<ItemsLayout />}>
             <Route index element={<ItemsPage />} />
