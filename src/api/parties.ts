@@ -102,10 +102,26 @@ export interface PartyListParams extends ListParams {
 
 export type PartyPage = PaginatedResponse<Party>;
 
+export type PartyOutstandingKind = 'sale' | 'purchase';
+
+export interface PartyOutstandingItem {
+  document_type: string;
+  document_id: number;
+  number: string;
+  date: string;
+  total: MoneyString;
+  outstanding: MoneyString;
+  age_days: number;
+}
+
 export const partiesKeys = {
   all: ['parties'] as const,
   list: (params: PartyListParams) => [...partiesKeys.all, 'list', params] as const,
   detail: (partyId: number) => [...partiesKeys.all, 'detail', partyId] as const,
+  balances: (partyId: number) =>
+    [...partiesKeys.all, 'balances', partyId] as const,
+  outstanding: (partyId: number, kind: PartyOutstandingKind) =>
+    [...partiesKeys.all, 'outstanding', partyId, kind] as const,
 };
 
 export async function getParties(
@@ -247,5 +263,47 @@ export async function checkDuplicateParty(
 export function useCheckDuplicateParty() {
   return useMutation({
     mutationFn: checkDuplicateParty,
+  });
+}
+
+export async function getPartyBalances(partyId: number): Promise<PartyBalances> {
+  const response = await apiClient.get<PartyBalances>(
+    `/parties/${partyId}/balances`,
+  );
+  return response.data;
+}
+
+export function usePartyBalances(partyId: number | null, enabled = true) {
+  return useQuery({
+    queryKey: partiesKeys.balances(partyId ?? 0),
+    queryFn: () => getPartyBalances(partyId as number),
+    enabled: enabled && partyId !== null,
+    staleTime: 0,
+    gcTime: 0,
+  });
+}
+
+export async function getPartyOutstanding(
+  partyId: number,
+  kind: PartyOutstandingKind = 'sale',
+): Promise<PartyOutstandingItem[]> {
+  const response = await apiClient.get<PartyOutstandingItem[]>(
+    `/parties/${partyId}/outstanding`,
+    { params: { kind } },
+  );
+  return response.data;
+}
+
+export function usePartyOutstanding(
+  partyId: number | null,
+  kind: PartyOutstandingKind = 'sale',
+  enabled = true,
+) {
+  return useQuery({
+    queryKey: partiesKeys.outstanding(partyId ?? 0, kind),
+    queryFn: () => getPartyOutstanding(partyId as number, kind),
+    enabled: enabled && partyId !== null,
+    staleTime: 0,
+    gcTime: 0,
   });
 }

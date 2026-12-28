@@ -5,6 +5,9 @@ const TAB_ITEMS = [
   { key: '/cash-and-bank', label: 'Accounts' },
   { key: '/cash-and-bank/transfers', label: 'Transfers' },
   { key: '/cash-and-bank/advances', label: 'Customer advances' },
+  { key: '/cash-and-bank/receipts', label: 'Receipts' },
+  { key: '/cash-and-bank/payments', label: 'Payments' },
+  { key: '/cash-and-bank/set-off', label: 'Credit set-off' },
 ];
 
 export function CashLayout() {

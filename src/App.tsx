@@ -30,6 +30,9 @@ import { AdvancesPage } from './pages/cash/AdvancesPage';
 import { CashAccountsPage } from './pages/cash/CashAccountsPage';
 import { CashLayout } from './pages/cash/CashLayout';
 import { CashTransfersPage } from './pages/cash/CashTransfersPage';
+import { PaymentsPage } from './pages/cash/PaymentsPage';
+import { ReceiptsPage } from './pages/cash/ReceiptsPage';
+import { SetOffsPage } from './pages/cash/SetOffsPage';
 import { ExpensesPage } from './pages/incomeExpenses/ExpensesPage';
 import { IncomeExpensesLayout } from './pages/incomeExpenses/IncomeExpensesLayout';
 import { IncomesPage } from './pages/incomeExpenses/IncomesPage';
@@ -80,7 +83,34 @@ function App() {
             <Route index element={<CashAccountsPage />} />
             <Route path="transfers" element={<CashTransfersPage />} />
             <Route path="advances" element={<AdvancesPage />} />
+            <Route path="receipts" element={<ReceiptsPage />} />
+            <Route path="payments" element={<PaymentsPage />} />
+            <Route path="set-off" element={<SetOffsPage />} />
           </Route>
+          <Route
+            path="/cash/receipts"
+            element={<Navigate to="/cash-and-bank/receipts" replace />}
+          />
+          <Route
+            path="/receipts"
+            element={<Navigate to="/cash-and-bank/receipts" replace />}
+          />
+          <Route
+            path="/cash/payments"
+            element={<Navigate to="/cash-and-bank/payments" replace />}
+          />
+          <Route
+            path="/payments"
+            element={<Navigate to="/cash-and-bank/payments" replace />}
+          />
+          <Route
+            path="/cash/set-off"
+            element={<Navigate to="/cash-and-bank/set-off" replace />}
+          />
+          <Route
+            path="/set-offs"
+            element={<Navigate to="/cash-and-bank/set-off" replace />}
+          />
           <Route path="/partners" element={<PartnersPage />} />
           <Route path="/loans" element={<LoansPage />} />
           <Route

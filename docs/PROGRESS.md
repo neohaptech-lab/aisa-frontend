@@ -13,6 +13,9 @@
 - Cash and bank accounts (`/cash-and-bank`): list with balance, create/edit drawer, activate/deactivate.
 - Cash transfers (`/cash-and-bank/transfers`): list, new transfer drawer, cancel modal.
 - Customer advances (`/cash-and-bank/advances`): list, record advance drawer, refund drawer.
+- Receipts (`/cash-and-bank/receipts`, `/cash/receipts`, `/receipts`): list with debounced search and server pagination, detail drawer with invoice allocations, new receipt drawer (oldest-first or manual invoice allocation via `/parties/{id}/outstanding`, discount allowed, excess-to-advance confirmation), and cancel modal.
+- Payments (`/cash-and-bank/payments`, `/cash/payments`, `/payments`): list with debounced search and server pagination, detail drawer with purchase allocations, new payment drawer (oldest-first or manual purchase allocation via `/parties/{id}/outstanding`, discount received, excess-to-advance confirmation), and cancel modal.
+- Credit set-off (`/cash-and-bank/set-off`, `/cash/set-off`, `/set-offs`): list with debounced search and server pagination, detail drawer, new set-off drawer showing API-returned party receivable/payable balances (`/parties/{id}/balances`), and cancel modal.
 - Partners (`/partners`): partners list + drawer, sharing ratios (history + change drawer), capital and drawings (list, new transaction, cancel modal).
 - Loans (`/loans`): "Loans given" and "Loans taken" tabs, overdue row highlight + tag, new loan drawer, record recovery / repayment drawer, detail drawer, Administrator write-off modal, cancel modal.
 - Income and expenses (`/income-and-expenses`, `/income-and-expenses/other-income`): "Expenses" and "Other income" tabs with search, date range and account filters, Direct/Indirect tags, new expense / income drawers, detail drawers, cancel modals.
