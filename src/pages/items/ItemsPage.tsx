@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { EditOutlined, PlusOutlined, ReloadOutlined } from '@ant-design/icons';
+import { EditOutlined, PlusOutlined, ReloadOutlined, UploadOutlined } from '@ant-design/icons';
 import {
   Alert,
   Button,
@@ -333,13 +333,18 @@ export function ItemsPage() {
           style={{ width: '100%', maxWidth: 360 }}
         />
 
-        <Button
-          type="primary"
-          icon={<PlusOutlined />}
-          onClick={handleOpenCreate}
-        >
-          New item
-        </Button>
+        <Space size={8}>
+          <Link to="/items/import">
+            <Button icon={<UploadOutlined />}>Import items</Button>
+          </Link>
+          <Button
+            type="primary"
+            icon={<PlusOutlined />}
+            onClick={handleOpenCreate}
+          >
+            New item
+          </Button>
+        </Space>
       </div>
 
       {isPending ? (

@@ -68,6 +68,9 @@ const SETTINGS_GROUP_ITEM: NonNullable<MenuProps['items']>[number] = {
   children: [
     { key: '/settings', label: 'Settings' },
     { key: '/settings/users', label: 'Users' },
+    { key: '/closing', label: 'Period closing' },
+    { key: '/audit', label: 'Audit trail' },
+    { key: '/backup', label: 'Backup & restore' },
   ],
 };
 
@@ -90,6 +93,9 @@ const NAV_KEYS = [
   '/reports',
   '/settings/users',
   '/settings',
+  '/closing',
+  '/audit',
+  '/backup',
 ];
 
 function getSelectedKeys(pathname: string): string[] {
@@ -127,7 +133,10 @@ export function AppShell() {
     }
     if (
       location.pathname === '/settings' ||
-      location.pathname.startsWith('/settings/')
+      location.pathname.startsWith('/settings/') ||
+      location.pathname === '/closing' ||
+      location.pathname === '/audit' ||
+      location.pathname === '/backup'
     ) {
       setOpenKeys((prev) =>
         prev.includes('settings-group') ? prev : [...prev, 'settings-group'],

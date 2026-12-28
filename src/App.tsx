@@ -11,6 +11,7 @@ import { CategoriesPage } from './pages/items/CategoriesPage';
 import { ItemSetsPage } from './pages/items/ItemSetsPage';
 import { ItemsLayout } from './pages/items/ItemsLayout';
 import { ItemsPage } from './pages/items/ItemsPage';
+import { ItemsImportPage } from './pages/items/ItemsImportPage';
 import { UnitsPage } from './pages/items/UnitsPage';
 import { PartiesPage } from './pages/parties/PartiesPage';
 import { SaleNewPage } from './pages/sales/SaleNewPage';
@@ -47,6 +48,9 @@ import { JournalsPage } from './pages/accounting/JournalsPage';
 import { OpeningBalancesPage } from './pages/accounting/OpeningBalancesPage';
 import { SettingsPage } from './pages/settings/SettingsPage';
 import { UsersPage } from './pages/users/UsersPage';
+import { ClosingPage } from './pages/closing/ClosingPage';
+import { AuditPage } from './pages/audit/AuditPage';
+import { BackupPage } from './pages/backup/BackupPage';
 
 function App() {
   return (
@@ -75,6 +79,7 @@ function App() {
             <Route path="categories" element={<CategoriesPage />} />
             <Route path="units" element={<UnitsPage />} />
           </Route>
+          <Route path="/items/import" element={<ItemsImportPage />} />
           <Route path="/stock" element={<StockLayout />}>
             <Route index element={<StockPage />} />
             <Route path="adjustments" element={<StockAdjustmentsPage />} />
@@ -187,6 +192,9 @@ function App() {
           <Route path="/reports/:reportName" element={<ReportViewPage />} />
           <Route path="/settings" element={<SettingsPage />} />
           <Route path="/settings/users" element={<UsersPage />} />
+          <Route path="/closing" element={<ClosingPage />} />
+          <Route path="/audit" element={<AuditPage />} />
+          <Route path="/backup" element={<BackupPage />} />
           <Route path="/account/password" element={<ChangePasswordPage />} />
           <Route path="*" element={<Navigate to="/dashboard" replace />} />
         </Route>

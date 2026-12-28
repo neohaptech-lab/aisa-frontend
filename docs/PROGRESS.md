@@ -30,6 +30,10 @@
 - Role-based menu: hides the Settings group (`/settings` and `/settings/users`) from non-Administrator users based on `/auth/me`.
 - First-run setup (`/setup`): public route shown only when `/setup/first-run` reports setup is required; creates initial administrator, showroom profile and fiscal year, then redirects to `/login`.
 - Reports (`/reports`, `/reports/:reportName`): categorized reports landing page powered by `GET /reports`, shared `ReportPage` shell with date/entity filters, Print (`window.print()`), Excel/PDF export with `501 NOT_IMPLEMENTED_IN_STUB` handling, specialized `trial-balance` view, and dynamic structured `ReportDataView` rendering API-returned tables and totals.
+- Period closing (`/closing`): Administrator screen with fiscal year selector, Monthly closing tab (periods table, pre-closing checklist modal with `CHECKLIST_FAILED` handling, close confirmation, re-open modal with required reason, and closed-period summary drawer) and Annual closing tab (API-driven preview, partner profit/loss distribution table, and close fiscal year confirmation).
+- Audit trail (`/audit`): Administrator screen with date range, user, module, and record ref filters, server pagination, formatted timestamps, and read-only detail drawer displaying `old_values` and `new_values`.
+- Backup & restore (`/backup`): Administrator screen with searchable backup list, Create backup modal with optional remarks, and Restore confirmation modal by backup ID.
+- Items bulk import (`/items/import`): reachable from the "Import items" button on `/items`, supports template download (`GET /items/import-template` with `501 NOT_IMPLEMENTED_IN_STUB` handling), multipart file upload (`POST /items/import`), import summary, and row-level validation errors table.
 
 ## In progress / To do
 - (Other screens not tracked here yet.)

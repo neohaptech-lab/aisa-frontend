@@ -210,3 +210,54 @@ export function useItemPriceHistory(itemId: number | null) {
     gcTime: 0,
   });
 }
+
+export interface ItemImportRowError {
+  row: number;
+  field: string;
+  message: string;
+}
+
+export interface ItemImportResponse {
+  total_rows: number;
+  imported: number;
+  errors: ItemImportRowError[];
+}
+
+export async function importItems(file: File): Promise<ItemImportResponse> {
+  const formData = new FormData();
+  formData.append('file', file);
+  const response = await apiClient.post<ItemImportResponse>(
+    '/items/import',
+    formData,
+    {
+      headers: {
+        'Content-Type': 'multipart/form-data',
+      },
+    },
+  );
+  return response.data;
+}
+
+export function useImportItems() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: importItems,
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: itemsKeys.all });
+    },
+  });
+}
+
+export async function downloadItemImportTemplate(): Promise<void> {
+  const response = await apiClient.get<Blob>('/items/import-template', {
+    responseType: 'blob',
+  });
+  const objectUrl = window.URL.createObjectURL(response.data);
+  const link = document.createElement('a');
+  link.href = objectUrl;
+  link.download = 'items-import-template.xlsx';
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  window.URL.revokeObjectURL(objectUrl);
+}

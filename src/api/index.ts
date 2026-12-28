@@ -35,3 +35,6 @@ export * from './settings';
 export * from './fiscalYears';
 export * from './setup';
 export * from './reports';
+export * from './closing';
+export * from './auditLogs';
+export * from './backups';
