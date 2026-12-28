@@ -8,6 +8,8 @@ export * from './units';
 export * from './items';
 export * from './itemSets';
 export * from './parties';
+export * from './sales';
+export * from './saleReturns';
 export * from './purchases';
 export * from './purchaseReturns';
 export * from './stockAdjustments';

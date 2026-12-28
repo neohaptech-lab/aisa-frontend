@@ -8,6 +8,8 @@ interface Props {
   onChange?: (value: number | undefined) => void;
   loanPartyOnly?: boolean;
   supplierOnly?: boolean;
+  customerOnly?: boolean;
+  allowClear?: boolean;
   active?: boolean;
   placeholder?: string;
 }
@@ -18,6 +20,8 @@ export function PartySelect({
   onChange,
   loanPartyOnly = false,
   supplierOnly = false,
+  customerOnly = false,
+  allowClear = false,
   active = true,
   placeholder = 'Search and select party',
 }: Props) {
@@ -41,6 +45,7 @@ export function PartySelect({
           search: debouncedSearch,
           ...(loanPartyOnly ? { is_loan_party: true } : {}),
           ...(supplierOnly ? { is_supplier: true } : {}),
+          ...(customerOnly ? { is_customer: true } : {}),
           is_active: true,
         }
       : {},
@@ -60,6 +65,7 @@ export function PartySelect({
       id={id}
       value={value}
       onChange={onChange}
+      allowClear={allowClear}
       showSearch
       filterOption={false}
       placeholder={placeholder}

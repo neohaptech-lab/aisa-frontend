@@ -1,6 +1,8 @@
 # Progress
 
 ## Done
+- Sales (`/sales`, `/sales/new`): list with debounced search and server pagination, detail drawer, cancel modal, and new sale entry form with live `/sales/calculate` totals, warnings confirmation (`confirm_warnings`), and split settlements.
+- Sale returns (`/sales/returns`): list, detail drawer, new return drawer (linked to original sale via `/sales/{id}/returnable` or standalone), and cancel modal.
 - Purchases (`/purchases`, `/purchases/new`): list with debounced search and server pagination, detail drawer, cancel modal, and new purchase entry form with live `/purchases/calculate` totals, direct costs, and settlements.
 - Purchase returns (`/purchases/returns`): list, detail drawer, new return drawer (linked to original purchase via `/purchases/{id}/returnable` or standalone), and cancel modal.
 - Stock adjustments (`/stock/adjustments`): list, detail drawer, new adjustment drawer, cancel modal.
