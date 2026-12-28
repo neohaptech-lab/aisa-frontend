@@ -129,8 +129,8 @@ export function JournalNewPage() {
     const line = form.getFieldValue(['lines', lineIndex]) as
       | JournalLineFormValue
       | undefined;
-    const rawValue = (side === 'debit' ? line?.debit : line?.credit ?? '').trim();
-    const otherRaw = (side === 'debit' ? line?.credit : line?.debit ?? '').trim();
+    const rawValue = ((side === 'debit' ? line?.debit : line?.credit) ?? '').trim();
+    const otherRaw = ((side === 'debit' ? line?.credit : line?.debit) ?? '').trim();
 
     if (rawValue && !MONEY_REGEX.test(rawValue)) {
       throw new Error('Enter a valid amount (e.g. 1250.00)');

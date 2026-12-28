@@ -270,7 +270,7 @@ export function PaymentFormDrawer({ open, onClose, onSaved }: Props) {
         errors,
       }));
       if (fieldEntries.length > 0) {
-        form.setFields(fieldEntries);
+        form.setFields(fieldEntries as Parameters<typeof form.setFields>[0]);
       }
 
       if (
